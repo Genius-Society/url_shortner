@@ -1,14 +1,3 @@
-"""短链接生成器 (Gradio app)
-
-2026-12 重写 infer: 原依赖的 monojson.com/api/short-link 已失效,
-改为由用户在界面下拉框中选择一个无需 API Key 的免费短链接服务。
-
-供应商列表 (均免费、无需注册、无需 Key):
-is.gd / v.gd (GET create.php?format=simple), tinyurl.com (GET api-create.php),
-spoo.me (POST JSON), da.gd (GET s), clck.ru (GET --),
-ulvis.net / chilp.it (GET, 部分机房 IP 可能被 Cloudflare 拦截)
-"""
-
 import os
 import re
 import json
@@ -63,12 +52,6 @@ def _shorten_isgd(long_url):
     )
 
 
-# def _shorten_vgd(long_url):
-#     return _shorten_get(
-#         "https://v.gd/create.php", {"format": "simple", "url": long_url}
-#     )
-
-
 def _shorten_tinyurl(long_url):
     return _shorten_get("https://tinyurl.com/api-create.php", {"url": long_url})
 
@@ -79,14 +62,6 @@ def _shorten_dagd(long_url):
 
 def _shorten_clckru(long_url):
     return _shorten_get("https://clck.ru/--", {"url": long_url})
-
-
-# def _shorten_ulvis(long_url):
-#     return _shorten_get("https://ulvis.net/api.php", {"url": long_url})
-
-
-# def _shorten_chilp(long_url):
-#     return _shorten_get("https://chilp.it/api.php", {"url": long_url})
 
 
 def _shorten_spoome(long_url):
@@ -109,14 +84,11 @@ def _shorten_spoome(long_url):
 
 # 免费短链接服务列表 (下拉框选项, 按所选供应商生成)
 _PROVIDERS = [
-    ("is.gd", _shorten_isgd),
-    # ("v.gd", _shorten_vgd),
     ("tinyurl", _shorten_tinyurl),
     ("spoo.me", _shorten_spoome),
     ("da.gd", _shorten_dagd),
     ("clck.ru", _shorten_clckru),
-    # ("ulvis", _shorten_ulvis),
-    # ("chilp.it", _shorten_chilp),
+    ("is.gd", _shorten_isgd),
 ]
 _PROVIDER_DICT = dict(_PROVIDERS)
 
@@ -172,7 +144,7 @@ def main():
         ],
         flagging_mode="never",
         examples=[
-            ["https://www.bing.com", "is.gd"],
+            ["https://www.bing.com", "da.gd"],
             ["https://www.baidu.com", "tinyurl"],
         ],
         cache_examples=False,
