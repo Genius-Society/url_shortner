@@ -15,7 +15,7 @@ ZH2EN = {
     "将长链接转换为短的、易于共享的链接": "Convert long urls into short, easy-to-share links",
     "状态栏": "Status",
     "短链接生成": "URL Shortner",
-    "短链接服务": "Shortener service",
+    "服务商": "Provider",
 }
 
 
@@ -132,7 +132,7 @@ def main():
                 placeholder=_L("将长链接转换为短的、易于共享的链接"),
             ),
             gr.Dropdown(
-                label=_L("短链接服务"),
+                label=_L("服务商"),
                 choices=[name for name, _ in _PROVIDERS],
                 value=_PROVIDERS[0][0],
             ),
