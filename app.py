@@ -3,11 +3,10 @@ import re
 import json
 import requests
 import gradio as gr
+from latest_chrome_ua import latest_chrome_ua
 
 EN_US = os.getenv("LANG") != "zh_CN.UTF-8"
-HEADER = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36 Edg/132.0.0.0",
-}
+HEADER = {"User-Agent": latest_chrome_ua()}
 ZH2EN = {
     "输入长链接": "Input a long URL",
     "输出短链接": "Output short URL",
